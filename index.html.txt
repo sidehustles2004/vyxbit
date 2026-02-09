@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYXBIT | The Growth Partner for 7-Figure Brands</title>
+    <meta name="description" content="Premium digital growth agency. We build automated revenue systems for YouTubers, SaaS companies, and local businesses. 10x your ROI guaranteed.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                        dark: {
+                            900: '#030303',
+                            800: '#0a0a0a',
+                            700: '#121212',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none; /* Custom cursor */
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 5px;
+            height: 5px;
+            background-color: #3b82f6;
+        }
+        .cursor-outline {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body:hover .cursor-outline {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Noise Texture */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Magnetic Button Effect */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Scarcity Timer */
+        .scarcity-pulse {
+            animation: scarcityPulse 2s infinite;
+        }
+        @keyframes scarcityPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+
+        /* Testimonial Card Hover */
+        .testimonial-card {
+            transition: all 0.4s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.5);
+        }
+        .testimonial-card:hover .client-img {
+            transform: scale(1.1);
+            border-color: #3b82f6;
+        }
+        .client-img {
+            transition: all 0.4s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Text Scramble Effect Container */
+        .scramble-text {
+            display: inline-block;
+        }
+
+        /* Counter Animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Spotlight Effect */
+        .spotlight {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Scarcity Banner -->
+    <div class="fixed top-0 w-full bg-red-600 text-white text-center py-2 z-[60] text-sm font-semibold tracking-wide scarcity-pulse hidden" id="scarcity-banner">
+        ⚠️ Only 2 client spots remaining for March 2026 • Book your call now
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500" id="navbar">
+        <div class="absolute inset-0 glass border-b border-white/5"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 cursor-pointer magnetic-btn" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-black tracking-tighter text-white">
+                        VYX<span class="text-blue-500">BIT</span>
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn">Services</a>
+                    <a href="#results" class="text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn">Results</a>
+                    <a href="#process" class="text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn">Process</a>
+                    <a href="#testimonials" class="text-sm font-medium text-gray-400 hover:text-white transition-colors magnetic-btn">Testimonials</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold rounded-full transition-all shadow-lg shadow-blue-500/25 magnetic-btn">
+                        Book a Call
+                    </a>
+                </div>
+
+                <button class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-b border-white/10">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#services" class="block text-gray-300 hover:text-white">Services</a>
+                <a href="#results" class="block text-gray-300 hover:text-white">Results</a>
+                <a href="#process" class="block text-gray-300 hover:text-white">Process</a>
+                <a href="#contact" class="block text-blue-400 font-bold">Book a Call</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Pattern Interrupt -->
+    <section class="relative min-h-screen flex items-center justify-center pt-32 pb-20 overflow-hidden">
+        <div class="spotlight hidden md:block" id="spotlight"></div>
+        
+        <!-- Animated Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-[-20%] left-[-10%] w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[150px] animate-pulse-slow"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal active">
+                    <!-- Pattern Interrupt Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold mb-6 animate-pulse">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                        STOP: Read this if you're tired of stagnant growth
+                    </div>
+                    
+                    <!-- Neuro-Optimized Headline -->
+                    <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-[1.05]">
+                        We Turn Your <br />
+                        <span class="text-gradient-blue" id="scramble-headline">Digital Presence</span><br />
+                        Into a <span class="text-white underline decoration-blue-500 decoration-4 underline-offset-4">Revenue Machine</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 font-light leading-relaxed mb-8 max-w-xl">
+                        While your competitors waste money on "brand awareness," we build <strong class="text-white">automated client acquisition systems</strong> that print money while you sleep. No fluff. Just ROI.
+                    </p>
+                    
+                    <!-- Dual CTA with Psychology -->
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <a href="#contact" class="group relative px-8 py-4 bg-blue-600 text-white font-bold text-lg rounded-full overflow-hidden transition-all hover:scale-105 shadow-xl shadow-blue-600/20 magnetic-btn">
+                            <span class="relative z-10 flex items-center gap-2">
+                                Get Free Strategy Call
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </a>
+                        <a href="#results" class="px-8 py-4 border border-white/20 text-white font-semibold rounded-full hover:bg-white/5 transition-all flex items-center justify-center gap-2 magnetic-btn">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Watch Case Study
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex items-center gap-6 text-sm text-gray-500">
+                        <div class="flex -space-x-2">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" class="w-8 h-8 rounded-full border-2 border-dark-900" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" class="w-8 h-8 rounded-full border-2 border-dark-900" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" class="w-8 h-8 rounded-full border-2 border-dark-900" alt="Client">
+                        </div>
+                        <p>Trusted by <span class="text-white font-bold">127+</span> 7-figure brands</p>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="relative reveal hidden lg:block">
+                    <div class="relative w-full aspect-square max-w-lg mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-purple-600/20 rounded-3xl transform rotate-3"></div>
+                        <div class="absolute inset-0 glass rounded-3xl border border-white/10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=800&fit=crop" alt="Dashboard" class="w-full h-full object-cover opacity-80">
+                            <!-- Floating Stats -->
+                            <div class="absolute bottom-6 left-6 right-6 glass p-4 rounded-xl border border-white/10">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <div class="text-xs text-gray-400 uppercase tracking-wider">Monthly Revenue</div>
+                                        <div class="text-2xl font-bold text-white counter" data-target="84700">$0</div>
+                                    </div>
+                                    <div class="text-emerald-400 flex items-center gap-1 text-sm font-bold">
+                                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                        +342%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Strip with Social Proof -->
+    <section class="py-12 border-y border-white/5 bg-white/[0.02] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-8">
+            <p class="text-center text-xs font-bold text-gray-500 uppercase tracking-[0.3em]">Featured in & Trusted by</p>
+        </div>
+        <div class="relative">
+            <div class="flex gap-16 animate-marquee whitespace-nowrap opacity-40">
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="hexagon" class="w-6 h-6"></i> Forbes</span>
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="triangle" class="w-6 h-6"></i> Entrepreneur</span>
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="circle" class="w-6 h-6"></i> Business Insider</span>
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="square" class="w-6 h-6"></i> Inc. 5000</span>
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="diamond" class="w-6 h-6"></i> TechCrunch</span>
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="hexagon" class="w-6 h-6"></i> Forbes</span>
+                <span class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="triangle" class="w-6 h-6"></i> Entrepreneur</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section with Animation -->
+    <section id="results" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 counter" data-target="4.2" data-prefix="$" data-suffix="M+">$0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Revenue Generated</div>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 100ms;">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 counter" data-target="150" data-suffix="M+">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Organic Views</div>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 200ms;">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 counter" data-target="10" data-suffix="x">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Average ROAS</div>
+                </div>
+                <div class="text-center reveal" style="transition-delay: 300ms;">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 counter" data-target="97" data-suffix="%">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Client Retention</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services with Hover Effects -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <h2 class="text-blue-500 font-bold tracking-widest uppercase text-xs mb-4">Our Arsenal</h2>
+                <h3 class="text-4xl md:text-6xl font-black text-white mb-6">Growth Engines That <br/><span class="text-gradient-blue">Actually Work</span></h3>
+                <p class="text-gray-400 text-lg">No vanity metrics. No "brand awareness." Just systems that acquire customers at scale.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Service Cards -->
+                <div class="glass-card p-10 rounded-3xl group cursor-pointer reveal">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="youtube" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">YouTube Automation</h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Faceless channels that generate passive income. We handle scripting, editing, thumbnails, and SEO.</p>
+                    <div class="flex items-center text-blue-400 font-semibold text-sm group-hover:gap-3 transition-all">
+                        Learn more <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl group cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 text-purple-500 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="video" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-purple-400 transition-colors">Viral Video Editing</h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Retention-based editing that hooks viewers in 3 seconds. Designed for the algorithm, perfected for humans.</p>
+                    <div class="flex items-center text-purple-400 font-semibold text-sm group-hover:gap-3 transition-all">
+                        Learn more <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl group cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="map-pin" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">Local SEO Domination</h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Own your local market. We optimize GMB, build citations, and drive high-intent local traffic.</p>
+                    <div class="flex items-center text-emerald-400 font-semibold text-sm group-hover:gap-3 transition-all">
+                        Learn more <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl group cursor-pointer reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="target" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-orange-400 transition-colors">Lead Gen Systems</h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Automated funnels that qualify and book leads on autopilot. High-ticket sales without the grind.</p>
+                    <div class="flex items-center text-orange-400 font-semibold text-sm group-hover:gap-3 transition-all">
+                        Learn more <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process with Interactive Steps -->
+    <section id="process" class="py-24 bg-dark-800/30 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-4">The VYXBIT Method</h2>
+                <p class="text-gray-400">From zero to revenue in 90 days</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connection Line -->
+                <div class="hidden md:block absolute top-1/4 left-0 w-full h-[2px] bg-gradient-to-r from-blue-500/50 via-blue-500/20 to-transparent -z-10"></div>
+
+                <div class="relative reveal group">
+                    <div class="w-20 h-20 mx-auto bg-dark-900 border-2 border-blue-500 rounded-2xl flex items-center justify-center mb-6 text-blue-500 font-black text-2xl shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform z-10 relative">
+                        01
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 text-center">Audit & Strategy</h4>
+                    <p class="text-gray-400 text-center text-sm">Deep-dive analysis of your current assets and competitor gaps.</p>
+                </div>
+
+                <div class="relative reveal group" style="transition-delay: 100ms;">
+                    <div class="w-20 h-20 mx-auto bg-dark-900 border-2 border-blue-500 rounded-2xl flex items-center justify-center mb-6 text-blue-500 font-black text-2xl shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform z-10 relative">
+                        02
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 text-center">System Build</h4>
+                    <p class="text-gray-400 text-center text-sm">We construct your automated acquisition machine.</p>
+                </div>
+
+                <div class="relative reveal group" style="transition-delay: 200ms;">
+                    <div class="w-20 h-20 mx-auto bg-dark-900 border-2 border-blue-500 rounded-2xl flex items-center justify-center mb-6 text-blue-500 font-black text-2xl shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform z-10 relative">
+                        03
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 text-center">Launch & Scale</h4>
+                    <p class="text-gray-400 text-center text-sm">Deploy campaigns and optimize for maximum ROAS.</p>
+                </div>
+
+                <div class="relative reveal group" style="transition-delay: 300ms;">
+                    <div class="w-20 h-20 mx-auto bg-dark-900 border-2 border-blue-500 rounded-2xl flex items-center justify-center mb-6 text-blue-500 font-black text-2xl shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform z-10 relative">
+                        04
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 text-center">Dominate</h4>
+                    <p class="text-gray-400 text-center text-sm">Expand to new channels and increase market share.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials with Real AI Portraits -->
+    <section id="testimonials" class="py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Don't Trust Us.<br>Trust The <span class="text-gradient-blue">Results</span>.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 - James Davidson -->
+                <div class="testimonial-card glass p-8 rounded-3xl border border-white/5 reveal">
+                    <div class="flex text-blue-500 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">"VYXBIT didn't just edit our videos—they engineered a content system that brought in <span class="text-white font-bold">$340K in 4 months</span>. Our YouTube channel is now our #1 lead source."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face" alt="James Davidson" class="client-img w-14 h-14 rounded-full object-cover border-2 border-transparent">
+                        <div>
+                            <div class="text-white font-bold text-lg">James Davidson</div>
+                            <div class="text-blue-400 text-sm">CEO, TechStart Inc.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 - Sarah Miller -->
+                <div class="testimonial-card glass p-8 rounded-3xl border border-white/5 reveal" style="transition-delay: 100ms;">
+                    <div class="flex text-blue-500 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">"The lead generation funnel they built is literally printing money. <span class="text-white font-bold">47 qualified calls per week</span> on autopilot. Best marketing investment we've ever made."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face" alt="Sarah Miller" class="client-img w-14 h-14 rounded-full object-cover border-2 border-transparent">
+                        <div>
+                            <div class="text-white font-bold text-lg">Sarah Miller</div>
+                            <div class="text-blue-400 text-sm">Founder, Luxe Realty Group</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 - Alex K. -->
+                <div class="testimonial-card glass p-8 rounded-3xl border border-white/5 reveal" style="transition-delay: 200ms;">
+                    <div class="flex text-blue-500 mb-6">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">"Went from 1K to <span class="text-white font-bold">500K subscribers</span> in 8 months. Their editing style is addictive—viewers watch until the very end. Game changers."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" alt="Alex K." class="client-img w-14 h-14 rounded-full object-cover border-2 border-transparent">
+                        <div>
+                            <div class="text-white font-bold text-lg">Alex K.</div>
+                            <div class="text-blue-400 text-sm">Content Creator, 500K+ Subs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA with Urgency -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-transparent"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[150px]"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold mb-8 animate-pulse">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+                Only 2 spots left for Q1 2026
+            </div>
+            
+            <h2 class="text-5xl md:text-7xl font-black text-white mb-8 tracking-tight">
+                Ready to Print<br/>
+                <span class="text-gradient-blue">Money on Autopilot?</span>
+            </h2>
+            
+            <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Book your free strategy call (worth $1,500) and discover exactly how we'll build your revenue system in the next 90 days.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="#" class="px-12 py-5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg rounded-full transition-all shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 transform hover:-translate-y-1 magnetic-btn">
+                    Book Your Free Call Now
+                </a>
+            </div>
+            
+            <p class="text-sm text-gray-500">100% Free. No obligation. 30-minute strategy session.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="text-3xl font-black tracking-tighter text-white mb-6 block">
+                        VYX<span class="text-blue-500">BIT</span>
+                    </span>
+                    <p class="text-gray-400 max-w-sm leading-relaxed">
+                        We build automated revenue systems for ambitious brands. No vanity metrics. Just profit.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Services</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">YouTube Automation</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Video Editing</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Local SEO</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Lead Generation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Company</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Case Studies</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">&copy; 2026 VYXBIT Agency. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        document.addEventListener('mousemove', (e) => {
+            if (spotlight) {
+                spotlight.style.left = e.clientX + 'px';
+                spotlight.style.top = e.clientY + 'px';
+            }
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-2xl');
+                navbar.querySelector('.glass').style.background = 'rgba(3, 3, 3, 0.8)';
+            } else {
+                navbar.classList.remove('shadow-2xl');
+                navbar.querySelector('.glass').style.background = 'rgba(255, 255, 255, 0.02)';
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger counter animation if it's a counter
+                    if (entry.target.querySelector('.counter')) {
+                        animateCounters(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Counter Animation
+        function animateCounters(container) {
+            const counters = container.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const prefix = counter.getAttribute('data-prefix') || '';
+                const suffix = counter.getAttribute('data-suffix') || '';
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = prefix + current.toFixed(1) + suffix;
+                }, 16);
+            });
+        }
+
+        // Magnetic Button Effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Show Scarcity Banner after 5 seconds
+        setTimeout(() => {
+            document.getElementById('scarcity-banner').classList.remove('hidden');
+        }, 5000);
+
+        // Text Scramble Effect for Headline
+        class TextScramble {
+            constructor(el) {
+                this.el = el;
+                this.chars = '!<>-_\\/[]{}—=+*^?#________';
+                this.update = this.update.bind(this);
+            }
+            setText(newText) {
+                const oldText = this.el.innerText;
+                const length = Math.max(oldText.length, newText.length);
+                const promise = new Promise((resolve) => this.resolve = resolve);
+                this.queue = [];
+                for (let i = 0; i < length; i++) {
+                    const from = oldText[i] || '';
+                    const to = newText[i] || '';
+                    const start = Math.floor(Math.random() * 40);
+                    const end = start + Math.floor(Math.random() * 40);
+                    this.queue.push({ from, to, start, end });
+                }
+                cancelAnimationFrame(this.frameRequest);
+                this.frame = 0;
+                this.update();
+                return promise;
+            }
+            update() {
+                let output = '';
+                let complete = 0;
+                for (let i = 0, n = this.queue.length; i < n; i++) {
+                    let { from, to, start, end, char } = this.queue[i];
+                    if (this.frame >= end) {
+                        complete++;
+                        output += to;
+                    } else if (this.frame >= start) {
+                        if (!char || Math.random() < 0.28) {
+                            char = this.randomChar();
+                            this.queue[i].char = char;
+                        }
+                        output += `<span class="text-blue-500">${char}</span>`;
+                    } else {
+                        output += from;
+                    }
+                }
+                this.el.innerHTML = output;
+                if (complete === this.queue.length) {
+                    this.resolve();
+                } else {
+                    this.frameRequest = requestAnimationFrame(this.update);
+                    this.frame++;
+                }
+            }
+            randomChar() {
+                return this.chars[Math.floor(Math.random() * this.chars.length)];
+            }
+        }
+
+        // Trigger scramble effect
+        const phrases = [
+            'Digital Presence',
+            'YouTube Channel',
+            'Lead Pipeline',
+            'Revenue Stream'
+        ];
+        const el = document.getElementById('scramble-headline');
+        const fx = new TextScramble(el);
+        let counter = 0;
+        const next = () => {
+            fx.setText(phrases[counter]).then(() => {
+                setTimeout(next, 3000);
+            });
+            counter = (counter + 1) % phrases.length;
+        };
+        setTimeout(next, 2000);
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
